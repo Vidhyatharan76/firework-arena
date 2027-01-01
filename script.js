@@ -2,9 +2,14 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebas
 import { getDatabase, ref, set, onChildAdded, push, remove } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
 
 const firebaseConfig = {
-  
+    apiKey: "AIzaSyDZZNbPJGWnvvHzMhu_3VXcR4cIbLTH43U",
+    authDomain: "firework-arena.firebaseapp.com",
+    databaseURL: "https://firework-arena-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "firework-arena",
+    storageBucket: "firework-arena.firebasestorage.app",
+    messagingSenderId: "1090295540331",
+    appId: "1:1090295540331:web:296ac2ed2af3aed4141f2e"
 };
-
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
@@ -31,55 +36,10 @@ music.volume = 0.6;
 let mountainImage = new Image();
 mountainImage.src = 'images/mountain.png';
 
-
-introJs.tour().setOptions({
-    steps: [
-        {
-            element: canvas,
-            intro: "Firework Arena: A place to launch and watch fireworks together!",
-            tooltipClass: "dream-tooltip",
-        },
-        {
-            element: toggleButton,
-            intro: "Click here to add your own fireworks!",
-            tooltipClass: "dream-tooltip",
-        },
-        {
-            element: liveDot,
-            intro: "This dot indicates that the app is live and connected.",
-            tooltipClass: "dream-tooltip",
-        },
-        {
-            intro: "Enjoy the show and have fun! Happy Diwali!",
-            tooltipClass: "dream-tooltip",
-        }
-    ],
-    showProgress: true,
-    showBullets: false,
-    exitOnOverlayClick: false
+toggleButton.addEventListener("click",(e) =>{
+   e.stopPropagation();
+   container.classList.toggle("open")
 })
-    .onComplete(() => {
-        music.play();
-    })
-    .start();
-
-tippy(toggleButton, {
-    content: container,
-    allowHTML: true,
-    interactive: true,
-    trigger: "click",
-    placement: "bottom",
-    hideOnClick: true,
-    animation: 'scale',
-    theme: "light-border",
-    onShow(instance) {
-        container.style.display = "flex";
-    },
-    onHide(instance) {
-        container.style.display = "none";
-    }
-});
-
 
 mountainImage.onload = () => {
     starback.addToFront((ctx) => {
@@ -147,6 +107,7 @@ launchButton.addEventListener("click", () => {
             hue: hue,
             speed: speed
         });
+            container.classList.remove("open")
     }
     else {
         Toastify({
@@ -177,8 +138,28 @@ onChildAdded(skyShot, (snap) => {
     }).showToast();
 })
 
+container.addEventListener("click", (e) => {
+   e.stopPropagation();
+});
 
+document.addEventListener("click", () =>{
+    container.classList.remove("open")
+})
 
+Swal.fire({
+    title: "Enable Sound?",
+    text: "Turn on background music for Firework Arena?",
+    icon: "info",
+    showCancelButton: true,
+    confirmButtonText: "Enable Audio",
+    cancelButtonText: "Silent Mode"
+}).then((result) => {
+    if (result.isConfirmed) {
+        music.play().catch((err) => {
+            console.warn("Could not start audio:", err);
+        });
+    }
+});
 
 
 
