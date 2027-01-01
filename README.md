@@ -16,23 +16,6 @@
 
 ---
 
-## 📑 Table of Contents
-
-- [Features](#-features)
-- [How It Works](#-how-it-works)
-- [Tech Stack](#-tech-stack)
-- [Project Structure](#-project-structure)
-- [Getting Started](#-getting-started)
-- [Configuration](#-configuration)
-- [Controls Reference](#-controls-reference)
-- [Deployment](#-deployment)
-- [Known Issues](#-known-issues)
-- [Roadmap](#-roadmap)
-- [Contributing](#-contributing)
-- [License](#-license)
-
----
-
 ## ✨ Features
 
 | | Feature | Description |
