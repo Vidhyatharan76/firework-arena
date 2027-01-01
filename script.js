@@ -31,7 +31,7 @@ hueSlider.addEventListener('input', () => {
 });
 
 music.loop = true;
-music.volume = 0.6;
+music.volume = 0.3;
 
 let mountainImage = new Image();
 mountainImage.src = 'images/mountain.png';
